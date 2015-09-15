@@ -11,7 +11,41 @@ Project _sankaku_ uses an hybrid approach to perform the conversion. It both use
 ## The conversion process step by step
 In order to understand better how _sankaku_ works, we are going through a very simple tutorial which shows, in the big picture, how the conversion is carried on. In our example, we are going to convert this ScriptSharp project:
 
-    fff
+    Namespace.MyClass = function Namespace_MyClass() {
+        var component = new Namespace.Component1();
+        component.doStuff();
+        this.ready = true;
+    }
+    Namespace.MyClass.get_instance = function Namespace_MyClass$get_instance() {
+        if (Namespace.MyClass._instance == null) {
+            Namespace.MyClass._instance = new Namespace.MyClass();
+        }
+        return Namespace.MyClass._instance;
+    }
+    Namespace.MyClass.prototype = {
+        _ready: false,
+    
+        get_ready: function Namespace_MyClass$get_ready() {
+            return this.ready;
+        },
+        set_ready: function Namespace_MyClass$set_ready(value) {
+            this._ready = value;
+            return value;
+        },
+    
+        addElement: function Namespace_MyClass$addElement(element) {
+            var component = new Namespace.Component2(element);
+            var processed = component.execute();
+            return processed;
+        },
+    
+        dispose: function Namespace_MyClass$dispose() {
+            this._ready = false;
+        }
+    }
+
+    Namespace.MyClass.registerClass('Namespace.MyClass', null, ss.IDisposable);
+    Namespace.MyClass._instance = null;
 
 ### 1. Getting the AST
 _sankaku_ is able to retrieve the AST from your ScriptSharp JavaScript files.
