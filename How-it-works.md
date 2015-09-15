@@ -78,7 +78,7 @@ For every type being identified, _sankaku_ will populate a library of types call
 
 A _placeholder_ is basically an internal component which stores information of a type. A placeholder needs to know, for each type, some information. When all information have been collected and inserted in the placeholder, this component will be able to output the corresponding TypeScript representation of that type.
 
-### Collecting type information
+### 2. Collecting type information
 Once TPL has been filled, _sankaku_ will iterate each placeholder in the library and perform the following process:
 
 1. Collect, for that type, all related syntax components in the code.
@@ -118,3 +118,12 @@ There it finds `_ready` and knows that the class will have to include a member c
         ...
 
 _sankaku_ can detect them because there is a specific pattern in the generated JavaScript file by ScriptSharp. So the code for getters and setters will be retrieved and stored in the placeholder for `Namespace.MyClass`.
+
+### 3. Rendering
+Once each placeholder in TPL has been augmented with type info, each placeholder will generate an output which represents that type in TypeScript syntax. The way the output is generated depends on the strategy:
+
+- One file will be generated with all TypeScript code in it.
+- One file per type will be generated.
+
+## Notes
+The overall process will not bring to life to a fully working set of TypeScript files. Manual adjustments might be needed.
