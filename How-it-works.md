@@ -48,4 +48,9 @@ In order to understand better how _sankaku_ works, we are going through a very s
     Namespace.MyClass._instance = null;
 
 ### 1. Getting the AST
-_sankaku_ is able to retrieve the AST from your ScriptSharp JavaScript files.
+_sankaku_ is able to retrieve the AST from your ScriptSharp JavaScript files. The AST is retrieved from an external process running [Mozilla Spider Monkey](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey). _sankaku_ will feed the source to the Mozilla JavaScript engine and get the corresponding AST in return.
+
+We do not display the whole AST for the source in this example because it would be just nonsense. Basically what we get back is a JSON file with many information about the source syntax components. _sankaku_ will not use the AST 100%, it is only interested in two very important things:
+
+1. Types of syntax constructs, namely if we are dealing with an expression, a declaration, a binary operation and so on.
+2. Locations of syntax constructs in the source, thus the line and column numbers that will allow _sankaku_ to extract the code from source corresponding to a specific syntax construct in the AST.
