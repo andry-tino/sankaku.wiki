@@ -48,7 +48,7 @@ In order to understand better how _sankaku_ works, we are going through a very s
     Namespace.MyClass._instance = null;
 
 ### 0. Getting the AST (initialization)
-_sankaku_ is able to retrieve the AST from your ScriptSharp JavaScript files. The AST is retrieved from an external process running [Mozilla Spider Monkey](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey). _sankaku_ will feed the source to the Mozilla JavaScript engine and get the corresponding AST in return.
+_sankaku_ is able to retrieve the AST from your ScriptSharp JavaScript files. The AST is retrieved from an external process running [Mozilla SpiderMonkey](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey). _sankaku_ will feed the source to the Mozilla JavaScript engine and get the corresponding AST in return.
 
 We do not display the whole AST for the source in this example because it would be just nonsense. Basically what we get back is a JSON file with many information about the source syntax components. _sankaku_ will not use the AST 100%, it is only interested in two very important things:
 
@@ -73,7 +73,7 @@ In our example, _sankaku_ will identify class `Namespace.MyClass` thanks to the 
 
 The class registration statement will tell _sankaku_ that a class named `Namespace.MyClass` was registered, also it will tell _sankaku_ that that class has no base class but implements interface `ss.IDisposable`!
 
-#### Building the type placeholder library
+#### Building the Type Placeholder Library
 For every type being identified, _sankaku_ will populate a library of types called the _Type Placeholder Library_ (TPL). Later on, _sankaku_ will add more info to each type placeholder.
 
 A _placeholder_ is basically an internal component which stores information of a type. A placeholder needs to know, for each type, some information. When all information have been collected and inserted in the placeholder, this component will be able to output the corresponding TypeScript representation of that type.
