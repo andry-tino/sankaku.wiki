@@ -68,10 +68,53 @@ ScriptSharp converts C# code into JavaScript following specific rules. When Scri
 In our example, _sankaku_ will identify class `Namespace.MyClass` thanks to the class registration statement in the source:
 
     Namespace.MyClass.registerClass('Namespace.MyClass', null, ss.IDisposable);
+    |-----class-----|                                    |     |--interface-|
+                                                         |-base-class
 
 The class registration statement will tell _sankaku_ that a class named `Namespace.MyClass` was registered, also it will tell _sankaku_ that that class has no base class but implements interface `ss.IDisposable`!
 
 #### Building the type placeholder library
 For every type being identified, _sankaku_ will populate a library of types called the _Type Placeholder Library_ (TPL). Later on, _sankaku_ will add more info to each type placeholder.
 
-A placeholder is basically an internal component which stores information of a type. A _placeholder_ needs to know, for each type, some information. When all information have been collected and inserted in the placeholder, this component will be able to output the corresponding TypeScript representation of that type.
+A _placeholder_ is basically an internal component which stores information of a type. A placeholder needs to know, for each type, some information. When all information have been collected and inserted in the placeholder, this component will be able to output the corresponding TypeScript representation of that type.
+
+### Collecting type information
+Once TPL has been filled, _sankaku_ will iterate each placeholder in the library and perform the following process:
+
+1. Collect, for that type, all related syntax components in the code.
+2. Save those syntax components in the placeholder by detecting their types.
+3. Process components according to their type.
+
+In our example, class `Namespace.MyClass` has members, _sankaku_ knows that for a class it needs to look for the prototype:
+
+    Namespace.MyClass.prototype = {
+        _ready: false,
+    
+        get_ready: function Namespace_MyClass$get_ready() {
+            return this.ready;
+        },
+        set_ready: function Namespace_MyClass$set_ready(value) {
+            this._ready = value;
+            return value;
+        },
+    
+        addElement: function Namespace_MyClass$addElement(element) {
+            var component = new Namespace.Component2(element);
+            var processed = component.execute();
+            return processed;
+        },
+        ...
+    }
+
+There it finds `_ready` and knows that the class will have to include a member called `ready`. Also, there are getters and setters:
+
+        get_ready: function Namespace_MyClass$get_ready() {
+            return this.ready;
+        },
+        set_ready: function Namespace_MyClass$set_ready(value) {
+            this._ready = value;
+            return value;
+        }
+        ...
+
+_sankaku_ can detect them because there is a specific pattern in the generated JavaScript file by ScriptSharp. So the code for getters and setters will be retrieved and stored in the placeholder for `Namespace.MyClass`.
