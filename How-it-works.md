@@ -108,14 +108,14 @@ In our example, class `Namespace.MyClass` has members, _sankaku_ knows that for 
 
 There it finds `_ready` and knows that the class will have to include a member called `ready`. Also, there are getters and setters:
 
-        get_ready: function Namespace_MyClass$get_ready() {
-            return this.ready;
-        },
-        set_ready: function Namespace_MyClass$set_ready(value) {
-            this._ready = value;
-            return value;
-        }
-        ...
+    get_ready: function Namespace_MyClass$get_ready() {
+        return this.ready;
+    },
+    set_ready: function Namespace_MyClass$set_ready(value) {
+        this._ready = value;
+        return value;
+    }
+    ...
 
 _sankaku_ can detect them because there is a specific pattern in the generated JavaScript file by ScriptSharp. So the code for getters and setters will be retrieved and stored in the placeholder for `Namespace.MyClass`.
 
