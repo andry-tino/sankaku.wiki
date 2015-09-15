@@ -47,10 +47,31 @@ In order to understand better how _sankaku_ works, we are going through a very s
     Namespace.MyClass.registerClass('Namespace.MyClass', null, ss.IDisposable);
     Namespace.MyClass._instance = null;
 
-### 1. Getting the AST
+### 0. Getting the AST (initialization)
 _sankaku_ is able to retrieve the AST from your ScriptSharp JavaScript files. The AST is retrieved from an external process running [Mozilla Spider Monkey](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey). _sankaku_ will feed the source to the Mozilla JavaScript engine and get the corresponding AST in return.
 
 We do not display the whole AST for the source in this example because it would be just nonsense. Basically what we get back is a JSON file with many information about the source syntax components. _sankaku_ will not use the AST 100%, it is only interested in two very important things:
 
 1. Types of syntax constructs, namely if we are dealing with an expression, a declaration, a binary operation and so on.
 2. Locations of syntax constructs in the source, thus the line and column numbers that will allow _sankaku_ to extract the code from source corresponding to a specific syntax construct in the AST.
+
+### 1. Identifying types
+Now that _sankaku_ has everything it needs, the first real step is identifying all types in the source, namely:
+
+- Classes
+- Interfaces
+- Enums
+
+ScriptSharp converts C# code into JavaScript following specific rules. When ScriptSharp parses a C# class, a certain JavaScript output will be generated. Typically all C# types are _registered_ in the final JavaScript code. By locating those statements, _sankaku_ will create a library of all types it needs to locate and assemble in TypeScript during the next steps.
+
+#### Identifying
+In our example, _sankaku_ will identify class `Namespace.MyClass` thanks to the class registration statement in the source:
+
+    Namespace.MyClass.registerClass('Namespace.MyClass', null, ss.IDisposable);
+
+The class registration statement will tell _sankaku_ that a class named `Namespace.MyClass` was registered, also it will tell _sankaku_ that that class has no base class but implements interface `ss.IDisposable`!
+
+#### Building the type placeholder library
+For every type being identified, _sankaku_ will populate a library of types called the _Type Placeholder Library_ (TPL). Later on, _sankaku_ will add more info to each type placeholder.
+
+A placeholder is basically an internal component which stores information of a type. A _placeholder_ needs to know, for each type, some information. When all information have been collected and inserted in the placeholder, this component will be able to output the corresponding TypeScript representation of that type.
