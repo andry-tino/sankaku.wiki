@@ -1,7 +1,7 @@
-Welcome to the **sankaku** wiki! Choose one otem from the list below:
+Welcome to the **sankaku** wiki! Choose one item from the list below:
 
-1. [[What is sankaku|what-is-sankaku]]
-2. [[How it works|How-it-works]]
+1. [[What is sankaku|home#what-is-sankaku]]
+2. [[How it works|how-it-works]]
     1. Recognizing types
         1. Classes
         2. Interfaces
