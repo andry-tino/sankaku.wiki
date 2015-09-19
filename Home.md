@@ -2,7 +2,8 @@ Welcome to the **sankaku** wiki! Choose one item from the list below:
 
 1. [[What is sankaku|home#what-is-sankaku]]
 2. [[Why|home#why]]
-3. [[How it works|how-it-works]]
+3. [[Architecture|architecture]]
+4. [[How it works|how-it-works]]
     1. Recognizing types
         1. Classes
         2. Interfaces
